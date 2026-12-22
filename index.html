@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Góc Hình Học</title>
+<meta name="claude:search" content="Trang học hình học THPT bằng tiếng Việt, nền xanh navy. Chọn bài lớp 10, 11, 12 và kéo để xoay mô hình 2D/3D, kèm tóm tắt kiến thức.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1d45;--panel:#122a5e;--line:#2b488a;--ink:#eef3ff;--mute:#a9bbe6;--hi:#ffcb47;--cy:#5fe0d0;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Nunito,system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:24px 18px 48px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.15;margin:32px 0 4px}
+p{margin:6px 0;color:var(--mute)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 16px}
+button{font:inherit;cursor:pointer;background:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+button[aria-pressed=true]{background:var(--hi);border-color:var(--hi);color:var(--bg);font-weight:600}
+.lab{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+canvas{width:100%;height:460px;background:var(--panel);border-radius:14px;touch-action:none;cursor:grab}
+h2{margin:0 0 8px;font-size:1.3rem}
+h1,h2,.logo{font-family:"Baloo 2",Nunito,sans-serif}
+#theme summary{cursor:pointer;display:inline-block;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+#tl button{display:flex;align-items:center;gap:12px;width:100%;margin-top:6px;background:var(--panel)}
+#tl i{width:22px;height:22px;border-radius:50%;border:1px solid #8888;margin-right:-18px}
+#tl i:last-of-type{margin-right:0}
+.f{color:var(--cy);font-weight:600;margin-top:14px}
+[hidden]{display:none!important}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.box{border-top:1px solid var(--line);padding:14px 0}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.opt.ok{background:#17694f;color:#fff}.opt.no{background:#8c2f45;color:#fff}
+.logo path{stroke:var(--hi)}
+body.grid{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+.card{width:100%;min-height:140px;margin:8px 0;background:var(--panel)}
+select{font:inherit;background:var(--panel);color:var(--ink);border-radius:8px;padding:6px}
+input{width:100%}
+@media(max-width:760px){.lab{grid-template-columns:1fr}canvas{height:340px}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.13;fill:none;stroke:var(--cy);stroke-width:1.5">
+<defs><pattern id="hh" width="520" height="460" patternUnits="userSpaceOnUse">
+<path d="M40 150 100 30 170 150 115 180ZM100 30 115 180"/><path d="M40 150 170 150" stroke-dasharray="5 5"/>
+<path d="M330 70h80v80h-80zM355 45h80v80h-80zM330 70l25-25M410 70l25-25M410 150l25-25M330 150l25-25"/>
+<circle cx="140" cy="340" r="65"/><ellipse cx="140" cy="340" rx="65" ry="20"/>
+<path d="M360 370 410 260 460 370"/><ellipse cx="410" cy="370" rx="50" ry="14"/>
+<g style="fill:var(--ink);stroke:none;font:700 20px Nunito,sans-serif"><text x="200" y="220">Pythagoras: a² + b² = c²</text><text x="20" y="250">Euclid</text><text x="300" y="220"></text><text x="230" y="300">Thales</text><text x="260" y="430">Descartes (x; y; z)</text><text x="200" y="40">Euler: V − E + F = 2</text></g>
+</pattern></defs><rect width="100%" height="100%" fill="url(#hh)" stroke="none"/></svg>
+<main>
+<div class="logo">
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#ffcb47" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M18 3 33 27 18 33 3 27ZM18 3V33"/><path d="M3 27 33 27" stroke="#5fe0d0" stroke-dasharray="3 3"/></svg>
+Góc Hình Học</div>
+<div class="bar"><nav id="tabs"></nav><div><span id="xp"></span> <details id="theme"><summary>Màu nền</summary><div id="tl"></div></details></div></div>
+<div id="home">
+<h1>Chào học bá!</h1>
+<p>Xoay mô hình, học từng bước, làm trắc nghiệm và ôn lại câu sai.</p>
+<p><button data-go="lab">Vào phòng 3D</button> <button data-go="bank">Luyện đề</button></p>
+<div class="box"><button id="vb">Mở camera</button><p id="vs"></p>
+<div id="cw" hidden style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start"><div style="flex:1 1 320px;max-width:520px;position:relative"><video id="vd" autoplay playsinline muted style="display:block;width:100%;border-radius:14px"></video><div id="fr" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:45%;height:60%;border:2px solid #2ee66b;border-radius:10px;pointer-events:none"></div></div><div style="flex:1 1 260px"><p id="cs"></p><div id="sg"></div></div></div></div>
+</div>
+<div id="lab" hidden>
+<nav id="nav" aria-label="Chọn bài"></nav>
+<section class="lab">
+<canvas id="c" aria-label="Mô hình hình học"></canvas>
+<div>
+<h2 id="t"></h2><p id="d"></p><p class="f" id="f"></p>
+<button id="spin" aria-pressed="false">Tự xoay</button>
+<button id="reset">Đặt lại góc nhìn</button>
+<button id="net" aria-pressed="false">Trải phẳng</button>
+<p class="f" id="ni"></p>
+<p><label>Tự dựng: độ rộng<input id="sa" type="range" min="0.5" max="1.5" step="0.1" value="1"></label><label>Chiều cao<input id="sh" type="range" min="0.5" max="1.5" step="0.1" value="1"></label></p>
+<div id="sub" class="bar" style="justify-content:flex-start"><button data-s="0">Từng bước</button><button data-s="1">Câu hỏi nhẹ</button><button data-s="2">Công thức</button></div>
+<div class="box" id="p0"><p id="step"></p><button id="next">Bước tiếp</button></div>
+<div class="box" id="q"></div>
+<div class="box" id="fm"></div>
+</div>
+</section>
+
+</div>
+<div id="bank" hidden><h2>Kho đề</h2><div id="bankq"></div></div>
+<div id="cards" hidden><h2>Flashcards công thức</h2><button class="card" id="card"></button><button id="nc">Thẻ tiếp theo</button></div>
+<div id="wrong" hidden><h2>Sổ lỗi sai</h2><div id="wq"></div></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
+<script>
+const P=(x,y,z)=>[x,y,z];
+const ring=(r,y,n=40)=>Array.from({length:n},(_,i)=>P(r*Math.cos(i/n*6.2832),y,r*Math.sin(i/n*6.2832)));
+function solid(top){
+ const v={A:P(-1,-.8,1),B:P(1,-.8,1),C:P(1,-.8,-1),D:P(-1,-.8,-1),...top};
+ return v;
+}
+const edges=s=>s.split(" ").map(e=>e.match(/[A-Z]'?/g));
+const pyr=solid({S:P(-.4,1.2,-.3)});
+pyr.M=pyr.S.map((a,i)=>(a+pyr.C[i])/2);
+pyr.O=P(0,-.8,0);
+const cube={A:P(-1,-1,1),B:P(1,-1,1),C:P(1,-1,-1),D:P(-1,-1,-1),"A'":P(-1,1,1),"B'":P(1,1,1),"C'":P(1,1,-1),"D'":P(-1,1,-1)};
+const L=[
+{n:"Lớp 10: Vectơ",d:"Quy tắc hình bình hành: tổng hai vectơ chung gốc A là đường chéo AC.",f:"AB + AD = AC (vectơ)",flat:1,
+ v:{A:P(-1.4,-.8,0),B:P(.6,-.8,0),C:P(1.4,.8,0),D:P(-.6,.8,0)},e:edges("BC DC"),h:edges("AB AD AC"),arrow:1},
+{n:"Lớp 11: Hình chóp",d:"Chóp S.ABCD đáy là hình vuông. M là trung điểm SC, O là tâm đáy. MO là đường trung bình của tam giác SAC.",f:"MO ∥ SA, nên SA ∥ (MBD)",
+ v:pyr,e:edges("AB BC CD DA SA SB SC SD AC BD"),h:edges("MO MB MD")},
+{n:"Lớp 11: Hình lập phương",d:"Đường chéo AC' đi qua tâm khối lập phương cạnh a.",f:"AC' = a√3",
+ v:cube,e:edges("AB BC CD DA A'B' B'C' C'D' D'A' AA' BB' CC' DD'"),h:edges("AC AC' CC'")},
+{n:"Lớp 12: Hình nón",d:"Nón có bán kính đáy r, chiều cao h, đường sinh l.",f:"V = ⅓πr²h, Sxq = πrl",
+ v:{S:P(0,1.2,0),O:P(0,-.8,0),A:P(1.1,-.8,0)},e:[],h:edges("SO OA SA"),rings:[ring(1.1,-.8)],gen:1},
+{n:"Lớp 12: Mặt cầu",d:"Mặt cầu tâm O bán kính R gồm mọi điểm cách O một khoảng R.",f:"S = 4πR², V = 4/3 πR³",
+ v:{O:P(0,0,0),M:P(1.3,0,0)},e:[],h:edges("OM"),rings:[ring(1.3,0),ring(1.3,0).map(([x,y,z])=>P(x,z,y)),ring(1.3,0).map(([x,y,z])=>P(y,x,z))]}
+];
+const c=document.getElementById("c"),g=c.getContext("2d"),$=id=>document.getElementById(id);
+let k=1,ry=.5,rx=.35,z=1,spin=false,drag=null;
+function view(){const f=L[k].flat;ry=f?0:.5;rx=f?0:.35;z=1}
+function draw(){
+ const l=L[k],W=c.clientWidth,H=c.clientHeight,d=devicePixelRatio||1;
+ c.width=W*d;c.height=H*d;g.scale(d,d);
+ const s=Math.min(W,H)*.3*z;
+ const pr=([x,y,zz])=>{x*=+$("sa").value;zz*=+$("sa").value;y*=+$("sh").value;const X=x*Math.cos(ry)+zz*Math.sin(ry),Z=zz*Math.cos(ry)-x*Math.sin(ry),Y=y*Math.cos(rx)-Z*Math.sin(rx);return[W/2+X*s,H/2-Y*s]};
+ if(net&&k>0&&k<4){unfold(W,H,pr);return}
+ const line=(a,b,col,w=2,arrow)=>{const p=pr(a),q=pr(b);g.strokeStyle=g.fillStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(...p);g.lineTo(...q);g.stroke();
+  if(arrow){const t=Math.atan2(q[1]-p[1],q[0]-p[0]);g.beginPath();g.moveTo(...q);for(const o of[.4,-.4])g.lineTo(q[0]-14*Math.cos(t+o),q[1]-14*Math.sin(t+o));g.fill()}};
+ (l.rings||[]).forEach(r=>r.forEach((p,i)=>line(p,r[(i+1)%r.length],"#8fa8e0",1.5)));
+ if(l.gen)l.rings[0].forEach((p,i)=>i%5||line(l.v.S,p,"#5a78bd",1));
+ l.e.forEach(([a,b])=>line(l.v[a],l.v[b],"#c5d4ff"));
+ l.h.forEach(([a,b])=>line(l.v[a],l.v[b],"#ffcb47",3,l.arrow));
+ g.font="700 15px Nunito,sans-serif";
+ for(const n in l.v){const[x,y]=pr(l.v[n]);g.fillStyle="#5fe0d0";g.beginPath();g.arc(x,y,4,0,7);g.fill();g.fillStyle="#fff";g.fillText(n,x+7,y-7)}
+}
+function pick(i){k=i;view();[...$("nav").children].forEach((b,j)=>b.setAttribute("aria-pressed",j==i));$("t").textContent=L[i].n;$("d").textContent=L[i].d;$("f").textContent=L[i].f;st=0;showStep();$("fm").replaceChildren(...F[i].map(t=>{const p=document.createElement("p");p.className="f";p.textContent=t;return p}));sub(0);net=false;open=false;prog=0;cancelAnimationFrame(raf);$("net").setAttribute("aria-pressed",false);$("net").hidden=i==0||i==4;$("ni").textContent=i==4?"Mặt cầu không trải phẳng được. Đường ngắn nhất trên mặt cầu là cung nhỏ của đường tròn lớn.":"";$("q").replaceChildren(quiz(i*2),quiz(i*2+1));draw()}
+L.forEach((l,i)=>{const b=document.createElement("button");b.textContent=l.n;b.onclick=()=>pick(i);$("nav").append(b)});
+c.onpointerdown=e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
+c.onpointerup=c.onpointercancel=()=>drag=null;
+c.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-drag[0])*.01;rx=Math.max(-1.4,Math.min(1.4,rx+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];draw()};
+c.addEventListener("wheel",e=>{e.preventDefault();z=Math.max(.5,Math.min(2,z-e.deltaY*.001));draw()},{passive:false});
+$("spin").onclick=()=>{spin=!spin;$("spin").setAttribute("aria-pressed",spin);if(spin)loop()};
+function loop(){if(!spin)return;ry+=.008;draw();requestAnimationFrame(loop)}
+$("reset").onclick=()=>{view();draw()};
+addEventListener("resize",draw);
+const S=[["Đặt hai vectơ chung gốc A.","Dựng hình bình hành ABCD.","Đường chéo AC là vectơ tổng."],["Nối A với C, lấy O là trung điểm.","Trong tam giác SAC, MO song song SA.","MO nằm trong (MBD) nên SA song song (MBD)."],["Tam giác ABC vuông tại B: AC = a√2.","CC' vuông góc với đáy.","AC'² = AC² + CC'² = 3a²."],["SO là chiều cao h, OA là bán kính r.","Đường sinh: l² = h² + r².","Thay vào công thức thể tích và diện tích."],["Xác định tâm O.","OM là bán kính R.","Áp dụng công thức diện tích, thể tích."]];
+// [câu hỏi, đáp án đúng, sai, sai]
+const Q=[["Hình bình hành ABCD: vectơ AB + AD bằng?","AC","BD","CA"],["A(1;2), B(4;6). Độ dài AB là?","5","7","25"],["M, O là trung điểm SC, AC thì MO song song với?","SA","SB","SD"],["Chóp đáy vuông cạnh 3, cao 4 có thể tích?","12","36","16"],["Đường chéo lập phương cạnh a?","a√3","a√2","3a"],["Thể tích lập phương cạnh 2?","8","6","4"],["Nón có r = 3, h = 4. Đường sinh?","5","7","12"],["Thể tích nón r = 3, h = 4?","12π","36π","15π"],["Diện tích mặt cầu bán kính 2?","16π","8π","32π/3"],["Thể tích khối cầu bán kính 3?","36π","27π","12π"]];
+const F=[["AB + AD = AC (vectơ)","AB (vectơ) = (xB − xA; yB − yA)","|AB| = √((xB − xA)² + (yB − yA)²)","Trung điểm: M((xA + xB)/2; (yA + yB)/2)","a·b = x1x2 + y1y2 = |a||b|cos(a, b)","Đường thẳng: a(x − x0) + b(y − y0) = 0","Đường tròn: (x − a)² + (y − b)² = R²","Elip: x²/a² + y²/b² = 1, c² = a² − b²"],["V = ⅓ × S đáy × h","d ∥ a, a ⊂ (P), d ⊄ (P) thì d ∥ (P)","Đường trung bình: MO ∥ SA, MO = SA/2","d vuông góc (P) khi d vuông góc hai đường cắt nhau trong (P)","(P) ∥ (Q), mặt phẳng thứ ba cắt cả hai theo hai giao tuyến song song","Góc giữa d và (P): góc giữa d và hình chiếu của d trên (P)"],["Đường chéo: a√3","V = a³","Diện tích toàn phần: 6a²","Hình hộp chữ nhật: V = abc, đường chéo √(a² + b² + c²)","Lăng trụ: V = S đáy × h","Chóp cụt: V = h/3 × (S1 + S2 + √(S1·S2))"],["l² = h² + r²","V = ⅓πr²h","Sxq = πrl","Nón: Stp = πrl + πr²","Trụ: V = πr²h, Sxq = 2πrh","Nón cụt: V = πh/3 × (R² + Rr + r²)"],["S = 4πR²","V = 4/3 πR³","(x − a)² + (y − b)² + (z − c)² = R²","AB = √((xB − xA)² + (yB − yA)² + (zB − zA)²)","Mặt phẳng: A(x − x0) + B(y − y0) + C(z − z0) = 0","d(M, (P)) = |Ax0 + By0 + Cz0 + D| / √(A² + B² + C²)","Đường thẳng: x = x0 + at, y = y0 + bt, z = z0 + ct"]];
+function sub(n){["p0","q","fm"].forEach((id,i)=>{$(id).hidden=i!=n;$("sub").children[i].setAttribute("aria-pressed",i==n)})}
+document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>sub(+b.dataset.s));
+function unfold(W,Hc,pr){
+ const a=+$("sa").value,b=+$("sh").value,polys=[],paths=[],labs=[],O=[0,0];
+ const dist=(p,q)=>Math.hypot(...p.map((v,i)=>v-q[i])),len=p=>p.slice(1).reduce((s,q,i)=>s+dist(p[i],q),0),polar=(r,t)=>[r*Math.cos(t),r*Math.sin(t)];
+ let msg="";
+ if(k==2){const w=2*a,h=2*b,rect=(x,y,p,q)=>polys.push([[x,y],[x+p,y],[x+p,y+q],[x,y+q]]);
+  [0,1,2,3].forEach(i=>rect(i*w,0,w,h));rect(0,h,w,w);rect(0,-w,w,w);
+  [..."ABCDA"].forEach((n,i)=>labs.push([n,[i*w,0]],[n+"'",[i*w,h]]));
+  labs.push(["C'",[w,h+w]],["D'",[0,h+w]],["D",[0,-w]],["C",[w,-w]]);
+  paths.push([O,[2*w,h]],[O,[w,h+w]]);msg="A đến C' trên bề mặt"}
+ if(k==1){const V=n=>pyr[n].map((v,i)=>v*(i==1?b:a)),S0=V("S"),N=[..."ABCDA"],R=N.map(n=>dist(S0,V(n)));
+  const ang=[0,1,2,3].map(i=>Math.acos((R[i]**2+R[i+1]**2-dist(V(N[i]),V(N[i+1]))**2)/(2*R[i]*R[i+1])));
+  const th=[-Math.PI/2-ang.reduce((s,v)=>s+v)/2];ang.forEach(v=>th.push(th[th.length-1]+v));
+  const p=R.map((r,i)=>polar(r,th[i]));
+  ang.forEach((v,i)=>polys.push([O,p[i],p[i+1]]));
+  const s=dist(p[0],p[1]),u=[(p[1][0]-p[0][0])/s,(p[1][1]-p[0][1])/s];let n=[-u[1],u[0]];if(n[0]*p[0][0]+n[1]*p[0][1]<0)n=[-n[0],-n[1]];
+  const C=[p[1][0]+n[0]*s,p[1][1]+n[1]*s],D=[p[0][0]+n[0]*s,p[0][1]+n[1]*s];polys.push([p[0],p[1],C,D]);
+  labs.push(["S",O],["C",C],["D",D],...p.map((q,i)=>[N[i],q]));
+  const cr=(x,y)=>x[0]*y[1]-x[1]*y[0],route=(i,j,m)=>{const P1=p[i],Q1=p[j],M=p[m];if(th[j]-th[i]>=Math.PI)return[P1,O,Q1];const d=[Q1[0]-P1[0],Q1[1]-P1[1]],t=cr(P1,d)/cr(M,d);return t>1?[P1,M,Q1]:[P1,Q1]};
+  paths.push(route(0,2,1),route(2,4,3));msg="A đến C trên các mặt bên"}
+ if(k==3){const r=1.1*a,h=2*b,l=Math.hypot(r,h),t=2*Math.PI*r/l,arc=Array.from({length:41},(_,i)=>polar(l,-Math.PI/2-t/2+t*i/40));
+  polys.push([O,...arc],Array.from({length:40},(_,i)=>{const q=polar(r,i*Math.PI/20);return[q[0],q[1]-l-r]}));
+  labs.push(["S",O],["A",arc[0]],["A",arc[40]]);paths.push(t<Math.PI?[arc[0],arc[40]]:[arc[0],O,arc[40]]);msg="Từ A đi một vòng quanh nón về A"}
+ const all=polys.flat(),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const s=Math.min((W-50)/(x1-x0),(Hc-50)/(y1-y0))*z,T=p=>[W/2+(p[0]-(x0+x1)/2)*s,Hc/2-(p[1]-(y0+y1)/2)*s];
+ const trace=p=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(...T(q)):g.moveTo(...T(q)))};
+ g.lineWidth=1.5;g.strokeStyle="#c5d4ff";g.fillStyle="rgba(95,224,208,.12)";
+ const c3=n=>cube[n],ring3=t=>[1.1*Math.cos(t),-.8,1.1*Math.sin(t)];
+ const src=k==2?["A B B' A'","B C C' B'","C D D' C'","D A A' D'","A' B' C' D'","D C B A"].map(f=>f.split(" ").map(c3))
+  :k==1?["SAB","SBC","SCD","SDA","ABCD"].map(f=>[...f].map(n=>pyr[n]))
+  :[[[0,1.2,0],...Array.from({length:41},(_,i)=>ring3(i*Math.PI/20))],Array.from({length:40},(_,j)=>ring3((j+10)*Math.PI/20))];
+ const e=prog*prog*(3-2*prog);
+ polys.forEach((p,f)=>{g.beginPath();p.forEach((q,i)=>{const P0=pr(src[f][i]),P1=T(q),x=P0[0]+(P1[0]-P0[0])*e,y=P0[1]+(P1[1]-P0[1])*e;i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath();g.fill();g.stroke()});
+ g.globalAlpha=Math.max(0,(prog-.8)*5);
+ const best=Math.min(...paths.map(len));
+ paths.forEach(p=>{const on=len(p)-best<1e-6;trace(p);g.strokeStyle=on?"#ffcb47":"#ff8fa3";g.lineWidth=on?3:1.5;g.setLineDash(on?[]:[6,5]);g.stroke()});g.setLineDash([]);
+ g.fillStyle="#fff";g.font="600 14px sans-serif";labs.forEach(([n,p])=>{const[x,y]=T(p);g.fillText(n,x+4,y-4)});
+ $("ni").textContent=msg+": ngắn nhất ≈ "+best.toFixed(2)+" (đường vàng liền)."}
+function anim(to){cancelAnimationFrame(raf);const from=prog,t0=performance.now(),ms=matchMedia("(prefers-reduced-motion: reduce)").matches?1:1600;
+ const tick=now=>{const u=Math.max(0,Math.min(1,(now-t0)/ms));prog=from+(to-from)*u;draw();if(u<1)raf=requestAnimationFrame(tick);else if(!to){net=false;$("ni").textContent="";draw()}};
+ raf=requestAnimationFrame(tick)}
+$("net").onclick=()=>{open=!open;$("net").setAttribute("aria-pressed",open);if(open)net=true;anim(+open)};
+let prog=0,open=false,raf=0,net=false,st=0,ci=0,save={xp:0,w:[],done:[]};
+try{save={...save,...JSON.parse(localStorage.getItem("ghh"))}}catch(e){}
+function store(){try{localStorage.setItem("ghh",JSON.stringify(save))}catch(e){}$("xp").textContent=save.xp+" XP"}
+function showStep(){$("step").textContent="Bước "+(st+1)+"/3: "+S[k][st]}
+function quiz(n){const q=Q[n],el=document.createElement("div"),p=document.createElement("p");el.className="box";p.textContent=q[0];el.append(p);
+ const order=[1,2,3].sort(()=>Math.random()-.5);
+ order.forEach(j=>{const b=document.createElement("button");b.className="opt";b.textContent=q[j];b.onclick=()=>{el.querySelectorAll("button").forEach((x,m)=>{x.disabled=true;if(order[m]==1)x.classList.add("ok")});
+  if(j==1){if(!save.done.includes(n)){save.done.push(n);save.xp+=10}save.w=save.w.filter(x=>x!=n)}else{b.classList.add("no");if(!save.w.includes(n))save.w.push(n)}store()};el.append(b)});return el}
+function card(back){$("card").textContent=back?F[ci].join("  |  "):L[ci].n+" (bấm để lật)";$("card").dataset.b=back?1:""}
+$("card").onclick=()=>card(!$("card").dataset.b);
+$("nc").onclick=()=>{ci=(ci+1)%L.length;card()};
+$("next").onclick=()=>{st=(st+1)%3;showStep()};
+$("sa").oninput=$("sh").oninput=draw;
+const T=[["home","Trang chủ"],["lab","Phòng 3D"],["bank","Kho đề"],["cards","Flashcards"],["wrong","Sổ lỗi sai"]];
+function go(id){T.forEach(([t],i)=>{$(t).hidden=t!=id;$("tabs").children[i].setAttribute("aria-pressed",t==id)});
+ if(id=="lab")draw();
+ if(id=="bank")$("bankq").replaceChildren(...Q.map((_,n)=>quiz(n)));
+ if(id=="wrong")$("wq").replaceChildren(...(save.w.length?save.w.map(quiz):["Chưa có câu sai. Vào Kho đề để luyện nhé."]))}
+T.forEach(([id,n])=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>go(id);$("tabs").append(b)});
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+// nền, khung, viền, chữ, chữ phụ, nhấn 1, nhấn 2, sáng?
+const TH=[
+["#0b1d45","#122a5e","#2b488a","#eef3ff","#a9bbe6","#ffcb47","#5fe0d0"],
+["#fff9ee","#f8edd6","#dcc9a3","#33261a","#6e5d48","#b5432a","#1f5c45",1],
+["#fbfdff","#ffffff","#cfe6ee","#13285c","#4b5d8a","#1d4fc4","#8a6200",1],
+["#1d3a2c","#254a38","#48725c","#f4f7ef","#bfd3c4","#ffe066","#7fe7f2"],
+["#ecd3ab","#f6e4c4","#b98d59","#3a2412","#654628","#a8451a","#175e86",1],
+["#ffffff","#fff6d6","#222222","#141414","#4a4a4a","#c9222f","#1456b8",1],
+["#0e1420","#182133","#334262","#f3ead8","#b3ac9c","#ffbe3d","#55c2ff"]];
+let MAP={};
+["strokeStyle","fillStyle"].forEach(prop=>{const d=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,prop);Object.defineProperty(g,prop,{set(v){d.set.call(g,MAP[v]||v)}})});
+const setTheme=n=>{const t=TH[n],r=document.documentElement.style;
+ ["--bg","--panel","--line","--ink","--mute","--hi","--cy"].forEach((v,i)=>r.setProperty(v,t[i]));r.colorScheme=t[7]?"light":"dark";document.body.classList.toggle("grid",n==2);
+ MAP={"#fff":t[3],"#c5d4ff":t[3],"#8fa8e0":t[4],"#5a78bd":t[4],"#ffcb47":t[5],"#5fe0d0":t[6]};draw()};
+[["Xanh navy","#0b1d45","#ffcb47","#5fe0d0"],["Giấy kem phố cổ","#fff9ee","#1f5c45","#d9482b"],["Vở ô ly","#ffffff","#1d4fc4","#ffdd4a"],["Bảng phấn xanh","#1d3026","#ffe21f","#63e6f5"],["Xưởng gỗ","#f6ead6","#e0703a","#2f8bc0"],["Truyện tranh","#ffffff","#ffb400","#ff4d4d"],["Đèn bàn đêm","#0e1420","#ffb400","#35a8f5"]].forEach(([name,...dots],n)=>{const b=document.createElement("button");dots.forEach(c=>{const i=document.createElement("i");i.style.background=c;b.append(i)});b.append(name);b.onclick=()=>{setTheme(n);$("theme").open=false};$("tl").append(b)});
+const MODEL="https://teachablemachine.withgoogle.com/models/Zl3OsWzWv/";
+// mẫu tên lớp, rồi các cặp [số bài, lý do]
+const G=[
+[/lap ?phuong|cube|hop/,[[2,"Vật có các mặt vuông ghép thành khối."],[1,"Cũng có đáy vuông, dễ nhầm khi nhìn nghiêng."]]],
+[/chop|pyramid/,[[1,"Vật có các mặt bên tam giác chụm về một đỉnh."],[3,"Cũng nhọn lên một đỉnh, nhưng đáy là hình tròn."]]],
+[/tron|circle/,[[4,"Đường viền tròn: có thể là khối cầu nhìn từ mọi phía."],[3,"Đáy hình nón cũng là hình tròn khi nhìn từ trên."]]],
+[/\bnon\b|cone/,[[3,"Vật có đáy tròn và thu về một đỉnh."],[4,"Cũng có đường viền tròn."]]],
+[/cau|sphere/,[[4,"Vật tròn đều như quả bóng."],[3,"Cũng có đường viền tròn."]]],
+[/tam ?giac|triangle/,[[1,"Mặt bên của hình chóp là tam giác."],[3,"Hình nón nhìn ngang trông như tam giác."]]],
+[/vuong|square|chu ?nhat/,[[2,"Mặt của khối lập phương là hình vuông."],[1,"Hình chóp đang học có đáy là hình vuông."]]],
+[/binh ?hanh|vecto|vector/,[[0,"Hình bình hành dùng để cộng hai vectơ."],[1,"Hình chiếu của đáy chóp thường vẽ thành bình hành."]]]];
+let vst=null,model=null,last="";
+const plain=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+// Gợi ý được giữ nguyên, chỉ đổi khi một hình khác đạt từ 70%
+function suggest(pred){
+ const best=pred[0];if(best.probability<.7)return;
+ const g=G.findIndex(x=>x[0].test(plain(best.className)));
+ if(g<0||g===last)return;last=g;
+ let list=[G[g][1][0]];
+ pred.slice(1).forEach(q=>{const m=q.probability>=.15&&G.find(x=>x[0].test(plain(q.className)));if(m)list.push([m[1][0][0],"Camera cũng thấy hơi giống “"+q.className+"”."])});
+ list.push(G[g][1][1]);
+ list=list.filter((x,i)=>list.findIndex(y=>y[0]==x[0])==i).slice(0,3);
+ $("sg").replaceChildren(...list.map(([i,why],j)=>{const d=document.createElement("div"),b=document.createElement("button"),t=document.createElement("p");d.className="box";
+  b.textContent=(j?"Hoặc mở ":"Gợi ý mở ")+L[i].n.split(": ")[1];b.onclick=()=>{go("lab");pick(i);c.scrollIntoView({behavior:"smooth"})};t.textContent="Vì sao: "+why;d.append(b,t);return d}))}
+const crop=document.createElement("canvas");crop.width=crop.height=224;
+const cx=crop.getContext("2d",{willReadFrequently:true}),small=document.createElement("canvas");small.width=small.height=32;
+const sx=small.getContext("2d",{willReadFrequently:true});
+let base=null,avg={},t0=0;
+async function watch(stream){
+ if(vst!==stream)return;
+ const v=$("vd"),vw=v.videoWidth,vh=v.videoHeight;
+ if(vw){
+  const side=Math.min(vw,vh)*.6;$("fr").style.width=side/vw*100+"%";$("fr").style.height=side/vh*100+"%";
+  cx.drawImage(v,(vw-side)/2,(vh-side)/2,side,side,0,0,224,224);
+  sx.drawImage(crop,0,0,32,32);const px=sx.getImageData(0,0,32,32).data;
+  const gray=Array.from({length:1024},(_,i)=>(px[i*4]+px[i*4+1]+px[i*4+2])/3);
+  if(!base){$("cs").textContent="Để trống khung xanh một chút...";if(performance.now()-t0>2000)base=gray}
+  else if(gray.reduce((s,x,i)=>s+Math.abs(x-base[i]),0)/1024<18){avg={};$("cs").textContent="Đặt vật thể vào khung xanh."}
+  else{const raw=await model.predict(crop,true);if(vst!==stream)return;
+   raw.forEach(q=>avg[q.className]=(avg[q.className]||0)*.85+q.probability*.15);
+   const pred=raw.map(q=>({className:q.className,probability:avg[q.className]})).sort((a,b)=>b.probability-a.probability);
+   $("cs").textContent="Đang thấy: "+pred[0].className+" ("+Math.round(pred[0].probability*100)+"%)";
+   suggest(pred)}}
+ setTimeout(()=>watch(stream),200)}
+$("vb").onclick=async()=>{const v=$("vd"),b=$("vb");
+ if(vst){vst.getTracks().forEach(t=>t.stop());vst=null;$("cw").hidden=true;b.textContent="Mở camera";return}
+ b.disabled=true;
+ try{vst=await navigator.mediaDevices.getUserMedia({video:true});v.srcObject=vst;$("cw").hidden=false;b.textContent="Tắt camera";$("vs").textContent="";last=null;base=null;avg={};$("sg").replaceChildren()}
+ catch(e){$("vs").textContent="Không mở được camera. Hãy cho phép quyền camera, hoặc mở tệp tải về bằng Chrome.";b.disabled=false;return}
+ b.disabled=false;const stream=vst;$("cs").textContent="Đang tải phần nhận diện...";
+ try{model=model||await tmImage.load(MODEL+"model.json",MODEL+"metadata.json");t0=performance.now();watch(stream)}
+ catch(e){$("cs").textContent="Camera đã mở nhưng chưa tải được phần nhận diện. Kiểm tra mạng rồi tắt, mở lại."}};
+store();card();pick(1);go("home");document.fonts.ready.then(()=>$("lab").hidden||draw());
+</script>
+</body>
+</html>
